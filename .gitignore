@@ -1,0 +1,20 @@
+# Virtual env
+.venv/
+
+# macOS
+.DS_Store
+.Rhistory
+
+# Generated data
+01_data/raw_sentinel2/*.tif
+01_data/raw_sentinel2/*.png
+02_data/features/*.tif
+03_data/tiles/images/*.npy
+03_data/tiles/masks/*.npy
+04_data/manifests/*.csv
+05_models/*.pt
+06_outputs/maps/*
+06_outputs/reports/*
+
+# Optional label data (if private)
+data/labels/*.tif

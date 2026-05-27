@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ROI_IKN_BBOX"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [116.5271, -1.2570],
+            [117.3056, -1.2570],
+            [117.3056, -0.6458],
+            [116.5271, -0.6458],
+            [116.5271, -1.2570]
+          ]
+        ]
+      }
+    }
+  ]
+}

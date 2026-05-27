@@ -1,0 +1,16 @@
+earthengine-api
+geopandas
+rasterio
+numpy
+matplotlib
+requests
+pyyaml
+tqdm
+pandas
+scikit-learn
+torch
+torchvision
+transformers
+accelerate
+pillow
+opencv-python

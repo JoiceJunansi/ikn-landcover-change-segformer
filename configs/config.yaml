@@ -1,0 +1,65 @@
+project:
+  name: ikn-segformer-change-detection
+  seed: 42
+
+ee:
+  project_id: "ikn-segmentation-2026"
+
+paths:
+  roi_geojson: "data/roi/roi_kipp.geojson"
+  raw_s2_dir: "01_data/raw_sentinel2"
+  feature_dir: "02_data/features"
+  tiles_dir: "03_data/tiles"
+  manifest_dir: "04_data/manifests"
+  model_dir: "05_models"
+  output_map_dir: "06_outputs/maps"
+  output_report_dir: "06_outputs/reports"
+  label_raster_dir: "data/labels"
+
+data:
+  years: [2022, 2023, 2024, 2025, 2026]
+  cloud_pct_max: 40
+  scale: 10
+  bands: ["B2", "B3", "B4", "B8", "B11", "B12"]
+
+features:
+  add_ndvi: true
+  add_ndbi: true
+  eps: 1.0e-6
+
+tiling:
+  tile_size: 512
+  stride: 512
+  nodata_value: 0
+  min_valid_ratio: 0.5
+  max_ignore_ratio: 0.7
+
+labels:
+  classes:
+    0: "background"
+    1: "hutan_produksi"
+    2: "area_terbangun"
+  ignore_index: 255
+
+train:
+  enabled: true
+  train_years: [2022, 2023, 2024]
+  val_years: [2025]
+  test_years: [2026]
+  batch_size: 4
+  num_workers: 2
+  epochs: 20
+  lr: 3.0e-5
+  weight_decay: 1.0e-4
+  pretrained_model: "nvidia/segformer-b2-finetuned-ade-512-512"
+  save_name: "segformer_ikn_best.pt"
+
+xai:
+  target_class: 2
+  max_samples: 20
+
+change_detection:
+  from_year: 2022
+  to_year: 2026
+  class_from: 1
+  class_to: 2
